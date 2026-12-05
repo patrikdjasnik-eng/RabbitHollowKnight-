@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+ namespace 'com.rabbithollow.knight'
+ compileSdk 35
+ defaultConfig { applicationId 'com.rabbithollow.knight'; minSdk 23; targetSdk 35; versionCode 1; versionName '0.1.0-alpha' }
+ sourceSets { main { assets.srcDirs = [layout.buildDirectory.dir('generated/gameAssets')] } }
+}
+tasks.register('copyGame', Copy) { from('../../beyond.html'); into(layout.buildDirectory.dir('generated/gameAssets')) }
+tasks.named('preBuild') { dependsOn 'copyGame' }
